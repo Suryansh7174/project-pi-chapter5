@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Project π — Chapter 5: The Inversion Room</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="chapter5.css">
+</head>
+<body>
+  <div id="particles"></div>
+  <div class="mirror-wave"></div>
+  <div class="scanlines"></div>
+
+  <main class="stage">
+    <header class="title-wrap">
+      <h1 class="glitch" data-text="CHAPTER 5 — THE INVERSION ROOM">CHAPTER 5 — THE INVERSION ROOM</h1>
+      <p class="sub">Numbers reversed. The classroom reflects itself — but the reflection is not quite right.</p>
+    </header>
+
+    <section id="intro" class="card intro-card">
+      <p class="intro-text">They opened the door and found the classroom mirrored: desks like inverted teeth, chalk writing reversed, and digits that read differently when turned around. A voice from the reflection whispered: “Solve the mirror, or be mirrored forever.”</p>
+      <button id="beginBtn" class="btn primary">Step into the Reflection</button>
+    </section>
+
+    <section id="quiz" class="card hidden">
+      <div id="questionArea"></div>
+      <div class="controls">
+        <button id="submitBtn" class="btn primary">Submit Answers</button>
+        <button id="resetBtn" class="btn ghost">Reset</button>
+      </div>
+      <p id="scoreText" class="score"></p>
+    </section>
+
+    <section id="fact" class="card hidden fact-card">
+      <h2>🔓 Inversion Insight Unlocked</h2>
+      <p id="factText"></p>
+      <div class="fact-note">This reflection links with Chapter 2's shadows and Chapter 3's fractures. Remember it for later.</div>
+      <a id="nextLink" class="btn next" href="../chapter6/chapter6.html" style="display:none">➡ Proceed to Chapter 6</a>
+    </section>
+
+    <footer class="footer">
+      <div class="small">Project: π — Chapter 5</div>
+    </footer>
+  </main>
+
+  <script src="chapter5.js"></script>
+</body>
+</html>

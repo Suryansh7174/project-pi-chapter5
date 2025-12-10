@@ -1,0 +1,66 @@
+:root{
+  --bg1:#03051a;
+  --bg2:#07102a;
+  --accent:#7fb3ff;
+  --muted:#dfeeff;
+  --card:rgba(255,255,255,0.03);
+  --glass:rgba(255,255,255,0.04);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;color:var(--muted);background:linear-gradient(180deg,var(--bg1),var(--bg2));-webkit-font-smoothing:antialiased}
+.stage{max-width:920px;margin:36px auto;padding:26px;position:relative;z-index:10}
+.title-wrap{text-align:center;margin-bottom:12px}
+.glitch{font-size:2rem;letter-spacing:1px;position:relative;display:inline-block;padding:6px 12px}
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;left:0;top:0;right:0;opacity:0.85;
+  clip-path:polygon(0 0,100% 0,100% 33%,0 33%);
+}
+.glitch::before{color:#9fd6ff;transform:translate(-2px,-2px);mix-blend-mode:screen;animation:glitchTop 2.6s infinite linear}
+.glitch::after{color:#cfe8ff;transform:translate(2px,2px);mix-blend-mode:screen;animation:glitchBottom 3s infinite linear}
+@keyframes glitchTop{0%{transform:translate(-2px,-2px)}20%{transform:translate(2px,-1px)}40%{transform:translate(-1px,2px)}60%{transform:translate(3px,-2px)}80%{transform:translate(-2px,1px)}100%{transform:translate(-2px,-2px)}}
+@keyframes glitchBottom{0%{transform:translate(2px,2px)}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-2px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}100%{transform:translate(2px,2px)}}
+
+.sub{margin-top:6px;color:rgba(207,231,255,0.9);font-size:0.95rem}
+.card{background:var(--card);padding:18px;border-radius:12px;margin:14px 0;box-shadow:0 8px 32px rgba(0,0,0,0.6);backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.03)}
+.hidden{display:none}
+
+.intro-card .intro-text{font-size:1.03rem;line-height:1.5}
+.btn{padding:10px 16px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#95caff);color:#021026;box-shadow:0 8px 28px rgba(127,179,255,0.08)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+.btn.next{background:linear-gradient(90deg,#6b88ff,#5ec6ff);color:#021026;text-decoration:none;display:inline-block;margin-top:12px}
+
+.controls{display:flex;gap:12px;align-items:center;margin-top:12px}
+.score{margin-top:12px;font-weight:700;color:var(--accent)}
+
+/* QUESTION BLOCK */
+.question{padding:14px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);margin:12px 0;position:relative;border-left:3px solid rgba(127,179,255,0.08)}
+.question p{margin:0 0 8px 0;font-weight:700}
+.question label{display:block;cursor:pointer;padding:8px 10px;border-radius:6px;transition:all .12s ease}
+.question label:hover{background:rgba(255,255,255,0.02);transform:translateX(3px)}
+.question input{margin-right:8px}
+
+/* particle layer */
+#particles{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;width:3px;height:3px;background:rgba(255,255,255,0.03);border-radius:50%;box-shadow:0 0 8px rgba(127,179,255,0.04)}
+
+/* mirror wave (subtle ripple) */
+.mirror-wave{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;background:
+  radial-gradient(circle at 50% 10%, rgba(159,214,255,0.02), transparent 8%),
+  radial-gradient(circle at 30% 70%, rgba(200,230,255,0.01), transparent 10%);
+  mix-blend-mode:screen;opacity:0.9;filter:blur(0.6px);animation:mirrorShift 10s infinite linear}
+@keyframes mirrorShift{0%{transform:translateY(0)}50%{transform:translateY(6px)}100%{transform:translateY(0)}}
+
+/* scanlines */
+.scanlines{position:fixed;left:0;top:0;width:100%;height:100%;background-image:repeating-linear-gradient(transparent,transparent 3px, rgba(255,255,255,0.01) 4px);mix-blend-mode:overlay;opacity:0.22;z-index:2;pointer-events:none}
+
+/* footer small */
+.footer{margin-top:22px;text-align:center;color:rgba(207,231,255,0.35);font-size:0.9rem}
+
+/* responsive */
+@media (max-width:640px){
+  .stage{padding:14px}
+  .glitch{font-size:1.6rem}
+  .intro-card .intro-text{font-size:1rem}
+}
